@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coredump-pipe-restart-validator"
+version = "1.0.0"
+description = "Generation-fenced coredump pipe restart, identity isolation and SLO validator"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Feedback Task Agent" }]
+dependencies = []
+
+[project.scripts]
+coredump-pipe-validator = "coredump_pipe_validator.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["coredump_pipe_validator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
